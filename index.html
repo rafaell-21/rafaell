@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>permintaan maaf buatt my princess</title>
+    <style>
+        body {
+            background: linear-gradient(45deg, skyblue, #87ceeb, #add8e6);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            padding: 50px;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            transition: all 1s ease;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideIn 1.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            animation: rainbow 3s infinite;
+        }
+        @keyframes rainbow {
+            0% { color: #ff69b4; }
+            25% { color: #ff1493; }
+            50% { color: #dc143c; }
+            75% { color: #ff4500; }
+            100% { color: #ff69b4; }
+        }
+        .doll {
+            font-size: 70px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-block;
+            position: relative;
+        }
+        .doll:hover {
+            transform: scale(1.3) rotate(15deg);
+            filter: drop-shadow(0 0 10px #ff69b4);
+        }
+        .funny-elements {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .funny-elements div {
+            font-size: 60px;
+            animation: bounceIn 2s ease-in-out;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .funny-elements div:hover {
+            transform: scale(1.2);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .message {
+            font-size: 22px;
+            line-height: 1.8;
+            margin: 30px 0;
+            opacity: 0;
+            animation: fadeInText 3s ease-in-out 1s forwards;
+        }
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+        button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        button:hover::before {
+            left: 100%;
+        }
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-100px); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff69b4;
+            animation: confettiFall 3s linear infinite;
+        }
+        @keyframes confettiFall {
+            from { transform: translateY(-10px) rotate(0deg); }
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        /* Halaman kedua */
+        .thank-you-page {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .photo-gallery img {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .photo-gallery img:hover {
+            transform: scale(1.1);
+        }
+        .funny-notes {
+            font-size: 18px;
+            margin: 20px 0;
+            animation: typewriter 3s steps(40, end);
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        .back-button {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    <div class="container" id="mainPage">
+        <h1>MAAAF YAAA CANTIKK! 😘</h1>
+        <div class="funny-elements">
+            <div onclick="playSound('pop')">🎈</div>
+            <div onclick="playSound('giggle')">😜</div>
+            <div onclick="playSound('yum')">🍭</div>
+            <div onclick="playSound('hug')">🤗</div>
+        </div>
+        <div class="doll" id="doll" onclick="danceDoll()">🧸</div>
+        <p class="message" id="message">
+            sayang, aku minta maaf ya kalau aku bikin kamu kesel.tapi aku janji bakal jadi yang lebih baikk! 😅<br>
+            kamu itu perempuanku yang paling cantikk, lucu, dan spesial, kayak semua elemen ini yang bikin dunia lebih ceria. maaff yaa bebeeee, aku sayang banget sama kamuuu! 💕<br>
+            klik elemen di atas atau boneka untuk efek lucu, lalu klik tombol kalau kamu maafin aku ya!
+        </p>
+        <button onclick="forgiveMe()">maafin ku!</button>
+    </div>
+
+    <div class="container thank-you-page" id="thankYouPage">
+        <h1>yaayyyy,terimaaa kasiihh yaaa bebeee! 😍</h1>
+        <div class="photo-gallery">
+            <img src="ayodya.jpeg" alt="Boneka Lucu">
+            <img src="shaira.jpeg" alt="Balon Ceria">
+            <img src="naura.jpeg" alt="Permen Manis">
+            <img src="bebee.jpeg" alt="Hati Sayang">
+        </div>
+        <div class="funny-notes">
+            <p>catatan lucu dari aku: aku janji bakal lebih baik dari inii! 😆</p>
+            <p>kalau aku salah lagi, aku bakal selaluu nurunin egoo akuu untukk kamuu! 🕺💃</p>
+            <p>kamu adalah perempuanku yang paling kerenn, cantikk, dan bikin hari aku lebih indah! 💖</p>
+            <p>terima kasih ya sayang, akuu sayangg bangett samaa kamuu, I LOVEE UU MORE THAN ANYTHINK! 😘</p>
+        </div>
+        <button class="back-button" onclick="goBack()">kembali ke Permintaan Maaf</button>
+    </div>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="tiktok.mp4" type="audio/wav">
+    </audio>
+    <audio id="popSound" src="tiktok.mp4"></audio>
+    <audio id="giggleSound" src="tiktok.mp4"></audio>
+    <audio id="yumSound" src="tiktok.mp4"></audio>
+    <audio id="hugSound" src="tiktok.mp4"></audio>
+
+    <script>
+        // Inisialisasi hati melayang
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 1000);
+        }
+        createFloatingHearts();
+
+        // Fungsi untuk efek suara
+        function playSound(type) {
+            const sound = document.getElementById(type + 'Sound');
+            if (sound) sound.play();
+        }
+
+        // Fungsi boneka joget
+        function danceDoll() {
+            const doll = document.getElementById('doll');
+            doll.style.animation = 'dance 1s infinite';
+            setTimeout(() => {
+                doll.style.animation = '';
+                alert('Boneka lagi joget buat kamu! 🕺💃');
+            }, 2000);
+        }
+
+        // Animasi dance
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes dance {
+                0%, 100% { transform: rotate(0deg); }
+                25% { transform: rotate(10deg); }
+                50% { transform: rotate(-10deg); }
+                75% { transform: rotate(5deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Fungsi maafin aku dengan konfeti dan pindah halaman
+        function forgiveMe() {
+            // Mainkan musik latar
+            const music = document.getElementById('bgMusic');
+            music.play().catch(() => {});
+
+            // Buat konfeti
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = ['#ff69b4', '#ff1493', '#add8e6', '#ffff00'][Math.floor(Math.random() * 4)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+
+            // Pindah ke halaman terima kasih setelah efek
+            setTimeout(() => {
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById('thankYouPage').style.display = 'block';
+            }, 2000);
+        }
+
+        // Fungsi kembali
+        function goBack() {
+            document.getElementById('thankYouPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }
+
+        // Efek parallax sederhana
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.body.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+        });
+    </script>
+</body>
+</html>
